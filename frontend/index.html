@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EndoScan AI — Cancer Analysis Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="7" stroke="#00d4b4" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="3" fill="rgba(0,212,180,0.25)" stroke="#00d4b4" stroke-width="1"/>
+          <line x1="10" y1="3"  x2="10" y2="6"  stroke="#00d4b4" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="14" x2="10" y2="17" stroke="#00d4b4" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="3"  y1="10" x2="6"  y2="10" stroke="#00d4b4" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="14" y1="10" x2="17" y2="10" stroke="#00d4b4" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-name">Endo<span>Scan</span> AI</span>
+    </div>
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Model Ready
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main>
+    <div class="step-label">// Endometrial Cancer Analysis Platform</div>
+    <h1>Upload scans,<br>run <em>intelligent</em> analysis.</h1>
+    <p class="subtitle">Select your imaging modality, upload the patient scan, then choose the analysis model — detection or full segmentation.</p>
+
+    <div class="divider"></div>
+
+    <!-- STEP 1: MODALITY -->
+    <div class="section-block" id="step1">
+      <div class="section-head">
+        <div class="section-num active" id="num1">01</div>
+        <div class="section-title">Select Imaging Modality</div>
+      </div>
+
+      <div class="modality-grid">
+
+        <!-- CT Only -->
+        <div class="modality-card" id="card-ct" onclick="selectModality('ct')">
+          <div class="check-mark">
+            <svg viewBox="0 0 12 12" fill="none">
+              <polyline points="2,6 5,9 10,3" stroke="#07090f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="modality-icon">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="3" y="3" width="20" height="20" rx="3" stroke="#00d4b4" stroke-width="1.5"/>
+              <rect x="7" y="7" width="12" height="12" rx="1.5" stroke="#00d4b4" stroke-width="1" stroke-dasharray="2 1.5"/>
+              <circle cx="13" cy="13" r="3" fill="rgba(0,212,180,0.18)" stroke="#00d4b4" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="card-title">CT Only</div>
+          <div class="card-desc">Computed tomography scans for structural anatomical assessment and tumour localisation.</div>
+          <span class="card-tag">NIfTI / DICOM</span>
+        </div>
+
+        <!-- CT + PET -->
+        <div class="modality-card" id="card-ctpet" onclick="selectModality('ctpet')">
+          <div class="check-mark">
+            <svg viewBox="0 0 12 12" fill="none">
+              <polyline points="2,6 5,9 10,3" stroke="#07090f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="modality-icon">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="3" y="3" width="20" height="20" rx="3" stroke="#4f8ef7" stroke-width="1.5"/>
+              <rect x="7" y="7" width="12" height="12" rx="1.5" stroke="#4f8ef7" stroke-width="1" stroke-dasharray="2 1.5"/>
+              <circle cx="13" cy="13" r="3" fill="rgba(79,142,247,0.18)" stroke="#4f8ef7" stroke-width="1"/>
+              <circle cx="18" cy="8" r="3" fill="#07090f" stroke="#f97316" stroke-width="1.5"/>
+              <circle cx="18" cy="8" r="1" fill="#f97316"/>
+            </svg>
+          </div>
+          <div class="card-title">CT + PET</div>
+          <div class="card-desc">Combined modality imaging providing both structural detail and metabolic activity for enhanced sensitivity.</div>
+          <span class="card-tag">Multi-channel</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- STEP 2: UPLOAD -->
+    <div class="section-block locked" id="step2">
+      <div class="section-head">
+        <div class="section-num" id="num2">02</div>
+        <div class="section-title">Upload Scan Files</div>
+      </div>
+
+      <div class="upload-zone" id="upload-zone"
+           ondragover="handleDragOver(event)"
+           ondragleave="handleDragLeave(event)"
+           ondrop="handleDrop(event)"
+           onclick="document.getElementById('file-input').click()">
+        <div class="upload-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M13 17V9" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M9 13l4-4 4 4" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 20h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="up-title" id="upload-title">Drop files here</div>
+        <div class="up-sub" id="upload-sub">
+          Accepts .nii, .nii.gz, .dcm files<br>Select your modality above to continue
+        </div>
+        <button class="up-btn" onclick="event.stopPropagation(); document.getElementById('file-input').click()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1v8M4 4l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Browse files
+        </button>
+      </div>
+
+      <input type="file" id="file-input" multiple accept=".nii,.gz,.dcm"
+             onchange="handleFileSelect(event)">
+      <div class="file-list" id="file-list"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- STEP 3: MODEL -->
+    <div class="section-block locked" id="step3">
+      <div class="section-head">
+        <div class="section-num" id="num3">03</div>
+        <div class="section-title">Choose Analysis Model</div>
+      </div>
+
+      <div class="model-grid">
+
+        <!-- Detection -->
+        <div class="model-card" id="card-detection" onclick="selectModel('detection')">
+          <div class="check-mark">
+            <svg viewBox="0 0 12 12" fill="none">
+              <polyline points="2,6 5,9 10,3" stroke="#07090f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="model-badge detection">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <circle cx="5" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="5" cy="5" r="1" fill="currentColor"/>
+            </svg>
+            Detection
+          </div>
+          <div class="card-title">Tumour Detection</div>
+          <div class="card-desc">Binary classification to identify presence and location of endometrial tumours using CNN-based classifier.</div>
+          <div class="spec-list">
+            <div class="spec-item"><span class="spec-dot"></span>CPTAC-UCEC + TCGA-UCEC</div>
+            <div class="spec-item"><span class="spec-dot"></span>ResNet / EfficientNet backbone</div>
+            <div class="spec-item"><span class="spec-dot"></span>Outputs: class + confidence</div>
+          </div>
+        </div>
+
+        <!-- Segmentation -->
+        <div class="model-card" id="card-segmentation" onclick="selectModel('segmentation')">
+          <div class="check-mark">
+            <svg viewBox="0 0 12 12" fill="none">
+              <polyline points="2,6 5,9 10,3" stroke="#07090f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="model-badge segmentation">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 1"/>
+            </svg>
+            Segmentation
+          </div>
+          <div class="card-title">Tumour Segmentation</div>
+          <div class="card-desc">Voxel-level 3D segmentation mask generation using nnU-Net v2 with ResEncL architecture and pretrained weights.</div>
+          <div class="spec-list">
+            <div class="spec-item"><span class="spec-dot"></span>nnU-Net v2 / ResEncL</div>
+            <div class="spec-item"><span class="spec-dot"></span>TotalSegmentator pretrained</div>
+            <div class="spec-item"><span class="spec-dot"></span>Outputs: 3D NIfTI mask</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RUN -->
+    <div class="run-section" id="run-section" style="opacity:0.4; pointer-events:none;">
+      <button class="run-btn" id="run-btn" onclick="runAnalysis()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M5 3l8 5-8 5V3z" fill="currentColor"/>
+        </svg>
+        Run Analysis
+      </button>
+      <div class="run-hint" id="run-hint">
+        Complete all steps above<br>to enable analysis.
+      </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar" id="status-bar">
+      <div class="status-spinner" id="status-spinner"></div>
+      <div style="flex:1">
+        <div class="status-text" id="status-text">Initialising pipeline…</div>
+        <div class="status-sub"  id="status-sub">Please wait</div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span>EndoScan AI · CPTAC-UCEC / TCGA-UCEC Pipeline</span>
+    <span>nnU-Net v2 · ResEncL · TotalSegmentator</span>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
